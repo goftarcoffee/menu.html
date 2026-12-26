@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منو</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1c1c1a">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+@font-face{font-family:'Vazirmatn';font-weight:300;font-display:swap;src:url(v300.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-weight:400;font-display:swap;src:url(v400.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-weight:500;font-display:swap;src:url(v500.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-weight:700;font-display:swap;src:url(v700.woff2) format('woff2')}
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --text-primary: #1a1a18;
+      --text-secondary: #6b6b67;
+      --text-tertiary: #a0a09c;
+      --border: rgba(0,0,0,0.12);
+      --border-hover: rgba(0,0,0,0.25);
+      --radius-md: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg-secondary: #2a2a28;
+        --text-primary: #f0ede8;
+        --text-secondary: #a0a09c;
+        --text-tertiary: #6b6b67;
+        --border: rgba(255,255,255,0.12);
+        --border-hover: rgba(255,255,255,0.25);
+      }
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .menu-wrap { max-width: 760px; margin: 0 auto; }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .menu-header h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .menu-header .phone {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .menu-header .phone a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .menu-header .phone a:hover {
+      color: var(--text-primary);
+    }
+
+    /* --- CSS-only tabs via hidden radio inputs --- */
+    .tab-inputs { display: none; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .tab-label {
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border-hover);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tab-label:hover {
+      background: var(--bg);
+      color: var(--text-primary);
+    }
+
+    .section { display: none; }
+
+    /* active states driven by radio */
+    #tab-food:checked      ~ .menu-wrap .tabs label[for="tab-food"],
+    #tab-drinks:checked    ~ .menu-wrap .tabs label[for="tab-drinks"],
+    #tab-shakes:checked    ~ .menu-wrap .tabs label[for="tab-shakes"],
+    #tab-croissant:checked ~ .menu-wrap .tabs label[for="tab-croissant"],
+    #tab-coffee:checked    ~ .menu-wrap .tabs label[for="tab-coffee"],
+    #tab-bar:checked       ~ .menu-wrap .tabs label[for="tab-bar"] {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    #tab-food:checked      ~ .menu-wrap #food,
+    #tab-drinks:checked    ~ .menu-wrap #drinks,
+    #tab-shakes:checked    ~ .menu-wrap #shakes,
+    #tab-croissant:checked ~ .menu-wrap #croissant,
+    #tab-coffee:checked    ~ .menu-wrap #coffee,
+    #tab-bar:checked       ~ .menu-wrap #bar {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .item-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-primary);
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .item-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      background: var(--bg-secondary);
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+
+    .subsection { margin-bottom: 1.5rem; }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-label::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      background: var(--text-secondary);
+      border-radius: 2px;
+      opacity: 0.4;
+    }
+
+    @media (max-width: 480px) {
+      .items-grid { grid-template-columns: 1fr; }
+      body { padding: 1.5rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <input class="tab-inputs" type="radio" name="tab" id="tab-food" checked />
+  <input class="tab-inputs" type="radio" name="tab" id="tab-drinks" />
+  <input class="tab-inputs" type="radio" name="tab" id="tab-shakes" />
+  <input class="tab-inputs" type="radio" name="tab" id="tab-croissant" />
+  <input class="tab-inputs" type="radio" name="tab" id="tab-coffee" />
+  <input class="tab-inputs" type="radio" name="tab" id="tab-bar" />
+
+  <div class="menu-wrap">
+    <div class="menu-header">
+      <h1>MENU</h1>
+      <div class="phone">📞 <a href="tel:02188871038">021-88871038</a></div>
+    </div>
+
+    <div class="tabs">
+      <label class="tab-label" for="tab-food">🍽️ غذا</label>
+      <label class="tab-label" for="tab-drinks">🥤 نوشیدنی</label>
+      <label class="tab-label" for="tab-shakes">🧋 شیک</label>
+      <label class="tab-label" for="tab-croissant">🥐 کروسان</label>
+      <label class="tab-label" for="tab-coffee">☕ قهوه</label>
+      <label class="tab-label" for="tab-bar">🍵 بار سرد و گرم</label>
+    </div>
+
+    <!-- غذا -->
+    <div id="food" class="section">
+      <p class="section-title">غذا</p>
+      <div class="items-grid">
+        <div class="item-card"><span class="item-name">تست تخم‌مرغ و سیب‌زمینی + سالاد</span><span class="item-price">۵۶۰</span></div>
+        <div class="item-card"><span class="item-name">تست مرغ + سالاد</span><span class="item-price">۷۰۵</span></div>
+        <div class="item-card"><span class="item-name">سالاد بروکلی و مرغ</span><span class="item-price">۷۰۰</span></div>
+        <div class="item-card"><span class="item-name">نودل</span><span class="item-price">۵۳۰</span></div>
+        <div class="item-card"><span class="item-name">حمص</span><span class="item-price">۶۰۰</span></div>
+        <div class="item-card"><span class="item-name">بشقاب پوره و سوسیس</span><span class="item-price">۷۲۵</span></div>
+        <div class="item-card"><span class="item-name">بشقاب سیب‌زمینی و بیکن</span><span class="item-price">۷۷۰</span></div>
+        <div class="item-card"><span class="item-name">بشقاب برگر</span><span class="item-price">۱۰۷۵</span></div>
+        <div class="item-card"><span class="item-name">سالاد سزار</span><span class="item-price">۸۶۰</span></div>
+        <div class="item-card"><span class="item-name">تست بوقلمون</span><span class="item-price">۸۶۰</span></div>
+        <div class="item-card"><span class="item-name">تست ژامبون</span><span class="item-price">۸۲۵</span></div>
+        <div class="item-card"><span class="item-name">سالاد سبز</span><span class="item-price">۷۵۵</span></div>
+        <div class="item-card"><span class="item-name">سالاد بلگراد</span><span class="item-price">۷۴۵</span></div>
+        <div class="item-card"><span class="item-name">تولوکا</span><span class="item-price">۷۲۵</span></div>
+        <div class="item-card"><span class="item-name">سیب‌زمینی</span><span class="item-price">۵۹۵</span></div>
+        <div class="item-card"><span class="item-name">ساندویچ شنیسل</span><span class="item-price">۷۷۰</span></div>
+      </div>
+    </div>
+
+    <!-- نوشیدنی -->
+    <div id="drinks" class="section">
+      <p class="section-title">نوشیدنی</p>
+      <div class="items-grid">
+        <div class="item-card"><span class="item-name">اسموتی هاوایی</span><span class="item-price">۴۳۰</span></div>
+        <div class="item-card"><span class="item-name">موهیتو</span><span class="item-price">۵۰۰</span></div>
+        <div class="item-card"><span class="item-name">رد موهیتو</span><span class="item-price">۵۱۰</span></div>
+        <div class="item-card"><span class="item-name">هلسینکی انبه بستنی یخ</span><span class="item-price">۵۳۰</span></div>
+        <div class="item-card"><span class="item-name">اسموتی قرمز انار البالو</span><span class="item-price">۵۳۰</span></div>
+        <div class="item-card"><span class="item-name">اسموتی وین</span><span class="item-price">۵۰۰</span></div>
+        <div class="item-card"><span class="item-name">سس ماست و توت‌فرنگی</span><span class="item-price">۵۳۰</span></div>
+        <div class="item-card"><span class="item-name">فراپه</span><span class="item-price">۳۴۰</span></div>
+        <div class="item-card"><span class="item-name">لیموناد</span><span class="item-price">۵۱۵</span></div>
+      </div>
+    </div>
+
+    <!-- شیک -->
+    <div id="shakes" class="section">
+      <p class="section-title">شیک</p>
+      <div class="items-grid">
+        <div class="item-card"><span class="item-name">اورئو</span><span class="item-price">۵۱۵</span></div>
+        <div class="item-card"><span class="item-name">شکلات</span><span class="item-price">۵۱۵</span></div>
+        <div class="item-card"><span class="item-name">کوکی</span><span class="item-price">۵۱۰</span></div>
+        <div class="item-card"><span class="item-name">بیسکوییت</span><span class="item-price">۵۱۰</span></div>
+        <div class="item-card"><span class="item-name">توت‌فرنگی</span><span class="item-price">۵۱۵</span></div>
+        <div class="item-card"><span class="item-name">شیک کره بادام‌زمینی</span><span class="item-price">۵۳۰</span></div>
+        <div class="item-card"><span class="item-name">شیک قهوه و لوتوس</span><span class="item-price">۵۴۰</span></div>
+      </div>
+    </div>
+
+    <!-- کروسان -->
+    <div id="croissant" class="section">
+      <p class="section-title">کروسان</p>
+      <div class="items-grid">
+        <div class="item-card"><span class="item-name">شکلات</span><span class="item-price">۴۲۰</span></div>
+        <div class="item-card"><span class="item-name">کره بادام‌زمینی</span><span class="item-price">۴۵۰</span></div>
+        <div class="item-card"><span class="item-name">کره لوتوس</span><span class="item-price">۴۴۵</span></div>
+        <div class="item-card"><span class="item-name">بیکن تخم‌مرغ</span><span class="item-price">۵۴۵</span></div>
+      </div>
+    </div>
+
+    <!-- قهوه -->
+    <div id="coffee" class="section">
+      <p class="section-title">قهوه</p>
+      <div class="subsection">
+        <div class="sub-label">اسپشیالتی</div>
+        <div class="items-grid">
+          <div class="item-card"><span class="item-name">اسپرسو</span><span class="item-price">۲۱۰</span></div>
+          <div class="item-card"><span class="item-name">امریکانو</span><span class="item-price">۳۰۵</span></div>
+          <div class="item-card"><span class="item-name">لته</span><span class="item-price">۳۸۵</span></div>
+          <div class="item-card"><span class="item-name">موکا</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">ماکیاتو</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">کاپوچینو</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">لته زنجبیل</span><span class="item-price">۴۱۵</span></div>
+          <div class="item-card"><span class="item-name">لته لوتوس</span><span class="item-price">۴۱۵</span></div>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">برویینگ</div>
+        <div class="items-grid">
+          <div class="item-card"><span class="item-name">ائروپرس</span><span class="item-price">۴۴۵</span></div>
+          <div class="item-card"><span class="item-name">سایفون</span><span class="item-price">۴۴۵</span></div>
+          <div class="item-card"><span class="item-name">V60</span><span class="item-price">۴۴۵</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بار -->
+    <div id="bar" class="section">
+      <p class="section-title">بار سرد و گرم</p>
+      <div class="subsection">
+        <div class="sub-label">بار سرد</div>
+        <div class="items-grid">
+          <div class="item-card"><span class="item-name">افوگاتو</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">ایس امریکانو</span><span class="item-price">۳۳۵</span></div>
+          <div class="item-card"><span class="item-name">ایس لته</span><span class="item-price">۳۸۵</span></div>
+          <div class="item-card"><span class="item-name">کلد برو لیموناد</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">کلد کوکا</span><span class="item-price">۳۹۵</span></div>
+          <div class="item-card"><span class="item-name">ایس موکا</span><span class="item-price">۳۹۵</span></div>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">بار گرم</div>
+        <div class="items-grid">
+          <div class="item-card"><span class="item-name">چای</span><span class="item-price">۲۰۰</span></div>
+          <div class="item-card"><span class="item-name">ماسالا</span><span class="item-price">۴۳۵</span></div>
+          <div class="item-card"><span class="item-name">هات چاکلت</span><span class="item-price">۴۳۵</span></div>
+          <div class="item-card"><span class="item-name">شیر عسل دارچین</span><span class="item-price">۴۶۰</span></div>
+          <div class="item-card"><span class="item-name">ایس تی</span><span class="item-price">۳۸۰</span></div>
+          <div class="item-card"><span class="item-name">چای سبز</span><span class="item-price">۳۴۰</span></div>
+          <div class="item-card"><span class="item-name">دمنوش‌ها</span><span class="item-price">۳۹۵</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+// داخل تلگرام: تمام‌صفحه شدن
+if (location.hash.includes('tgWebApp')) {
+  const t = document.createElement('script');
+  t.src = 'https://telegram.org/js/telegram-web-app.js';
+  t.onload = () => { Telegram.WebApp.ready(); Telegram.WebApp.expand(); };
+  document.body.appendChild(t);
+}
+</script>
+</body>
+</html>
